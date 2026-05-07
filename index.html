@@ -1,995 +1,556 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tprojektt Modern Client Kit</title>
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-
-  <style>
-    body {
-      background: radial-gradient(circle at top, #1e293b 0%, #020617 40%);
-      min-height: 100vh;
-    }
-
-    .glass {
-      background: rgba(255,255,255,0.06);
-      backdrop-filter: blur(18px);
-      border: 1px solid rgba(255,255,255,0.08);
-    }
-
-    .menu-btn {
-      padding: 12px 18px;
-      border-radius: 999px;
-      transition: .25s ease;
-      color: #94a3b8;
-    }
-
-    .menu-btn.active {
-      background: white;
-      color: black;
-      font-weight: 600;
-      box-shadow: 0 10px 30px rgba(255,255,255,0.15);
-    }
-
-    .input-modern {
-      appearance: none;
-      -webkit-appearance: none;
-      -moz-appearance: none;
-      width: 100%;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 16px;
-      padding: 14px;
-      color: white;
-      outline: none;
-    }
-
-    .input-modern option {
-      background: #0f172a;
-      color: white;
-    }
-
-    select.input-modern {
-      cursor: pointer;
-      background-image:
-        linear-gradient(45deg, transparent 50%, rgba(255,255,255,0.7) 50%),
-        linear-gradient(135deg, rgba(255,255,255,0.7) 50%, transparent 50%);
-      background-position:
-        calc(100% - 20px) calc(1.1em + 2px),
-        calc(100% - 15px) calc(1.1em + 2px);
-      background-size: 5px 5px, 5px 5px;
-      background-repeat: no-repeat;
-      padding-right: 40px;
-    }
-
-    select.input-modern:focus {
-      border-color: rgba(255,255,255,0.25);
-      box-shadow: 0 0 0 4px rgba(255,255,255,0.05);
-    }
-
-    .input-modern::placeholder {
-      color: #94a3b8;
-    }
-
-    .card-modern {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 24px;
-      padding: 20px;
-      transition: .25s ease;
-    }
-
-    .card-modern:hover {
-      transform: translateY(-3px);
-      border-color: rgba(255,255,255,0.18);
-    }
-
-    .primary-btn {
-      background: white;
-      color: black;
-      border-radius: 16px;
-      padding: 12px 18px;
-      font-weight: 600;
-    }
-
-    .dark-btn {
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 16px;
-      padding: 12px 18px;
-    }
-
-    .invoice-paper {
-      background: linear-gradient(to bottom right, #ffffff, #f8fafc);
-      border-radius: 32px;
-      overflow: hidden;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tprojektt Modern Client Kit</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+:root{--theme-start:#1e293b;--theme-end:#020617;--glass-bg:rgba(255,255,255,.06);--glass-border:rgba(255,255,255,.08);--glass-blur:18px;--card-radius:24px}
+body{background:radial-gradient(circle at top,var(--theme-start) 0%,var(--theme-end) 40%);min-height:100vh}
+.glass{background:var(--glass-bg);backdrop-filter:blur(var(--glass-blur));border:1px solid var(--glass-border)}
+.menu-btn{padding:12px 18px;border-radius:999px;color:#94a3b8;transition:.2s}.menu-btn.active{background:#fff;color:#000;font-weight:700}
+.input-modern{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px;color:#fff;outline:none}
+.input-modern option{background:#0f172a}.card-modern{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:var(--card-radius);padding:20px}
+.primary-btn{background:#fff;color:#000;border-radius:16px;padding:12px 18px;font-weight:700}.dark-btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:12px 18px}.hidden{display:none}
+</style>
 </head>
-
 <body class="text-white font-sans">
-
 <div class="max-w-7xl mx-auto p-4 md:p-8">
-
-  <div class="glass rounded-[32px] p-6 md:p-8 mb-8">
-
-    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-
-      <div>
-        <p class="uppercase tracking-[6px] text-xs text-slate-400 mb-2">
-          CLIENT SYSTEM
-        </p>
-
-        <h1 class="text-4xl md:text-5xl font-black leading-tight">
-          TPROJEKTT
-        </h1>
-
-        <p class="text-slate-400 mt-2">
-          Cinematic Cosplay Visual Service
-        </p>
-      </div>
-
-      <div class="glass rounded-full p-2 flex gap-2 self-start md:self-center">
-        <button id="btn-ratecard" onclick="showSection('ratecard')" class="menu-btn active">
-          Ratecard
-        </button>
-
-        <button id="btn-dashboard" onclick="showSection('dashboard')" class="menu-btn">
-          Dashboard
-        </button>
-
-        <button id="btn-invoice" onclick="showSection('invoice')" class="menu-btn">
-          Invoice
-        </button>
-
-        <button id="btn-settings" onclick="showSection('settings')" class="menu-btn">
-          Payment
-        </button>
-      </div>
-
-    </div>
-
-  </div>
-
-  <!-- RATECARD -->
-  <section id="ratecardSection">
-
-    <div class="flex items-center justify-between mb-6">
-      <div>
-        <h2 class="text-2xl font-bold">Ratecard</h2>
-        <p class="text-slate-400 text-sm mt-1">
-          Manage your packages professionally
-        </p>
-      </div>
-
-      <div class="glass rounded-full p-1 flex gap-1">
-        <button id="viewBtn" onclick="toggleMode('view')" class="menu-btn active">
-          View
-        </button>
-
-        <button id="editBtn" onclick="toggleMode('edit')" class="menu-btn">
-          Edit
-        </button>
-      </div>
-    </div>
-
-    <div class="glass rounded-[24px] p-3 grid md:grid-cols-[1fr_auto_auto] gap-3 mb-6">
-      <select id="category" class="input-modern text-white font-medium"></select>
-
-      <button onclick="addCategory()" class="dark-btn hidden" id="addCategoryBtn">
-        + Category
-      </button>
-
-      <button onclick="deleteCategory()" class="dark-btn hidden" id="deleteCategoryBtn">
-        Delete
-      </button>
-    </div>
-
-    <div id="ratecardContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
-
-    <div id="editActions" class="hidden mt-6 flex gap-3">
-      <button onclick="addPackage()" class="primary-btn">
-        + Add Package
-      </button>
-    </div>
-
-  </section>
-
-  <!-- DASHBOARD -->
-  <section id="dashboardSection" class="hidden">
-
-    <div class="grid md:grid-cols-3 gap-5 mb-6">
-
-      <div class="glass rounded-[28px] p-6">
-        <p class="text-slate-400 text-sm mb-2">Total Revenue</p>
-        <h3 id="dashboardRevenue" class="text-3xl font-black">Rp 0</h3>
-      </div>
-
-      <div class="glass rounded-[28px] p-6">
-        <p class="text-slate-400 text-sm mb-2">Invoices</p>
-        <h3 id="dashboardInvoices" class="text-3xl font-black">0</h3>
-      </div>
-
-      <div class="glass rounded-[28px] p-6">
-        <p class="text-slate-400 text-sm mb-2">This Month</p>
-        <h3 id="dashboardMonth" class="text-3xl font-black">Rp 0</h3>
-      </div>
-
-    </div>
-
-    <div class="glass rounded-[28px] p-6">
-      <div class="flex items-center justify-between mb-5">
-        <div>
-          <h2 class="text-2xl font-bold">Recent Invoices</h2>
-          <p class="text-slate-400 text-sm mt-1">
-            Invoice history & revenue tracking
-          </p>
-        </div>
-      </div>
-
-      <div id="dashboardInvoiceList" class="space-y-3"></div>
-    </div>
-
-  </section>
-
-  <!-- INVOICE -->
-  <section id="invoiceSection" class="hidden">
-
-    <div class="glass rounded-full p-2 flex gap-2 w-fit mb-6">
-      <button id="invoiceGeneratorTab" onclick="switchInvoiceTab('generator')" class="menu-btn active">
-        Invoice Generator
-      </button>
-
-      <button id="invoiceListTab" onclick="switchInvoiceTab('list')" class="menu-btn">
-        All Invoices
-      </button>
-    </div>
-
-    <div id="invoiceGeneratorView" class="grid lg:grid-cols-[380px_1fr] gap-6 items-start">
-
-      <!-- CONTROL -->
-      <div class="glass rounded-[28px] p-5 sticky top-6">
-
-        <h2 class="text-2xl font-bold mb-5">Invoice Generator</h2>
-
-        <input id="client" placeholder="Client Name" class="input-modern mb-3" />
-
-        <select id="invoiceCategory" class="input-modern mb-3 text-white font-medium" onchange="updateInvoiceDropdown()"></select>
-
-        <select id="package" class="input-modern mb-3 text-white font-medium"></select>
-
-        <input id="discount" type="number" value="0" min="0" placeholder="Discount (Rp)" class="input-modern mb-3" />
-
-        <textarea id="invoiceNotes" placeholder="Additional Notes" class="input-modern h-32 mb-4"></textarea>
-
-        <div class="grid grid-cols-1 gap-3">
-          <button onclick="generateInvoice()" class="primary-btn">
-            Generate Invoice
-          </button>
-
-          <button id="saveInvoiceBtn" onclick="saveCurrentInvoice()" class="dark-btn hidden">
-            Save Invoice
-          </button>
-
-          <button id="resetInvoiceBtn" onclick="resetInvoiceGenerator()" class="dark-btn hidden">
-            Reset Invoice
-          </button>
-
-          <button onclick="downloadPDF()" class="dark-btn">
-            Download PDF
-          </button>
-
-          <button onclick="sendWA()" class="dark-btn">
-            Send WhatsApp
-          </button>
-        </div>
-
-      </div>
-
-      <!-- INVOICE -->
-      <div id="invoice" class="invoice-paper text-black shadow-2xl">
-
-        <div class="bg-black text-white p-8 md:p-10">
-
-          <div class="flex justify-between items-start">
-            <div>
-              <p class="uppercase tracking-[4px] text-xs text-slate-400 mb-2">
-                Invoice
-              </p>
-
-              <h2 class="text-4xl font-black">
-                TPROJEKTT
-              </h2>
-            </div>
-
-            <div class="text-right text-sm text-slate-300">
-              <p id="date"></p>
-              <p id="invoiceNumber"></p>
-            </div>
-          </div>
-
-        </div>
-
-        <div class="p-8 md:p-10">
-
-          <div class="grid md:grid-cols-2 gap-6 mb-10">
-
-            <div>
-              <p class="text-xs uppercase tracking-[3px] text-slate-400 mb-2">
-                Bill To
-              </p>
-
-              <h3 id="clientName" class="text-2xl font-bold"></h3>
-            </div>
-
-            <div class="md:text-right">
-              <p class="text-xs uppercase tracking-[3px] text-slate-400 mb-2">
-                Total Payment
-              </p>
-
-              <h3 id="total" class="text-4xl font-black"></h3>
-            </div>
-
-          </div>
-
-          <div class="border border-slate-200 rounded-3xl overflow-hidden mb-8">
-
-            <div class="grid grid-cols-2 bg-slate-100 p-4 font-semibold text-sm">
-              <p>Description</p>
-              <p class="text-right">Amount</p>
-            </div>
-
-            <div class="p-5">
-
-              <div class="grid grid-cols-2 gap-3 mb-5">
-                <div>
-                  <p id="packageName" class="font-bold text-lg"></p>
-                </div>
-
-                <div class="text-right">
-                  <p id="price" class="font-bold"></p>
-                </div>
-              </div>
-
-              <ul id="itemList" class="space-y-2 text-sm text-slate-600"></ul>
-
-            </div>
-
-          </div>
-
-          <div class="grid md:grid-cols-2 gap-6">
-
-            <div>
-              <div id="notesSection" class="hidden mb-6">
-                <p class="font-semibold mb-2">Notes</p>
-                <p id="notesText" class="text-sm text-slate-600 whitespace-pre-line"></p>
-              </div>
-
-              <div>
-                <p class="font-semibold mb-2">Payment Method</p>
-                <p id="paymentInfo" class="text-sm text-slate-600 whitespace-pre-line"></p>
-              </div>
-            </div>
-
-            <div class="bg-slate-100 rounded-3xl p-5 h-fit">
-
-              <div class="flex justify-between mb-3 text-sm">
-                <span>Subtotal</span>
-                <span id="subtotal"></span>
-              </div>
-
-              <div class="flex justify-between mb-5 text-sm">
-                <span>Discount</span>
-                <span id="discountDisplay"></span>
-              </div>
-
-              <div class="border-t pt-4 flex justify-between items-center">
-                <span class="font-semibold">Grand Total</span>
-                <span id="finalTotal" class="text-2xl font-black"></span>
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-
-      <div id="invoiceListView" class="hidden">
-
-      <div class="glass rounded-[28px] p-6">
-
-        <div class="flex items-center justify-between mb-6">
-          <div>
-            <h2 class="text-2xl font-bold">All Invoices</h2>
-            <p class="text-slate-400 text-sm mt-1">
-              Saved invoices history
-            </p>
-          </div>
-        </div>
-
-        <div id="invoiceHistoryContainer" class="space-y-4"></div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- SETTINGS -->
-  <section id="settingsSection" class="hidden">
-
-    <div class="glass rounded-[28px] p-6 max-w-2xl">
-      <h2 class="text-2xl font-bold mb-5">Payment Settings</h2>
-
-      <textarea id="paymentInput" class="input-modern h-40 mb-4"></textarea>
-
-      <button onclick="savePayment()" class="primary-btn">
-        Save Payment
-      </button>
-    </div>
-
-  </section>
-
+<h1 id="brandTitle" class="text-5xl font-black mb-2">TPROJEKTT</h1>
+<p id="brandTagline" class="text-slate-400 mb-6">Cinematic Cosplay Visual Service</p>
+
+<div class="glass rounded-full p-2 flex gap-2 w-fit mb-8">
+<button id="btn-dashboard" onclick="showSection('dashboard')" class="menu-btn active">Dashboard</button>
+<button id="btn-ratecard" onclick="showSection('ratecard')" class="menu-btn">Ratecard</button>
+<button id="btn-invoice" onclick="showSection('invoice')" class="menu-btn">Invoice</button>
+<button id="btn-settings" onclick="showSection('settings')" class="menu-btn">Settings</button>
+</div>
+
+<section id="dashboardSection" class="space-y-6">
+<div class="grid md:grid-cols-3 gap-5">
+<div class="glass rounded-[28px] p-6">
+<p class="text-slate-400 text-sm mb-2">Total Revenue</p>
+<h2 id="dashboardRevenue" class="text-3xl font-black">Rp 0</h2>
+</div>
+<div class="glass rounded-[28px] p-6">
+<p class="text-slate-400 text-sm mb-2">Invoices</p>
+<h2 id="dashboardCount" class="text-3xl font-black">0</h2>
+</div>
+<div class="glass rounded-[28px] p-6">
+<p class="text-slate-400 text-sm mb-2">Latest Invoice</p>
+<h2 id="dashboardLatest" class="text-lg font-black">-</h2>
+</div>
+</div>
+
+<div class="glass rounded-[28px] p-6">
+<h3 class="text-2xl font-black mb-5">Recent Invoices</h3>
+<div id="dashboardInvoiceList" class="space-y-4"></div>
+</div>
+
+<div id="dashboardPreviewWrap" class="hidden glass rounded-[28px] p-6">
+<div class="flex items-center justify-between mb-5">
+<h3 class="text-2xl font-black">Invoice Preview</h3>
+<div class="flex gap-3">
+<button onclick="downloadPDF()" class="primary-btn">Download PDF</button>
+<button onclick="sendWA()" class="dark-btn">Send WA</button>
+<button onclick="closeDashboardPreview()" class="dark-btn">Close</button>
+</div>
+</div>
+
+<div id="dashboardPreviewContent"></div>
+</div>
+</section>
+
+<section id="ratecardSection" class="hidden">
+<div class="glass rounded-[28px] p-6 mb-6">
+<select id="publicRatecardCategory" onchange="renderPublicRatecards()" class="input-modern max-w-xs"></select>
+</div>
+<div id="publicRatecardContainer" class="grid md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+</section>
+
+<section id="invoiceSection" class="hidden">
+<div class="grid lg:grid-cols-[360px_1fr] gap-6">
+<div class="glass rounded-[28px] p-5">
+<input id="client" placeholder="Client Name" class="input-modern mb-3" />
+<select id="invoiceCategory" onchange="updateInvoiceDropdown()" class="input-modern mb-3"></select>
+<select id="package" class="input-modern mb-3"></select>
+<input id="discount" type="number" value="0" class="input-modern mb-3" />
+<textarea id="invoiceNotes" placeholder="Notes" class="input-modern h-32 mb-4"></textarea>
+<div class="grid gap-3">
+<button onclick="generateInvoice()" class="primary-btn">Generate Invoice</button>
+<div id="invoiceActionRow" class="hidden grid grid-cols-2 gap-3">
+<button onclick="saveCurrentInvoice()" class="dark-btn">Save Invoice</button>
+<button onclick="resetInvoiceGenerator()" class="dark-btn">Reset Invoice</button>
+</div>
+<button onclick="downloadPDF()" class="dark-btn">Download PDF</button>
+<button onclick="sendWA()" class="dark-btn">Send WhatsApp</button>
+</div>
+</div>
+<div id="invoice" class="bg-white rounded-[36px] text-black overflow-hidden shadow-[0_20px_80px_rgba(0,0,0,0.35)] border border-white/20">
+
+<div class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 text-white p-8 md:p-10">
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-6">
+<div>
+<p class="uppercase tracking-[5px] text-xs text-slate-400 mb-3">Invoice</p>
+<h2 id="invoiceBrand" class="text-4xl md:text-5xl font-black tracking-tight">TPROJEKTT</h2>
+<p class="text-slate-400 mt-3 text-sm">Creative Visual Service</p>
+</div>
+
+<div class="text-left md:text-right">
+<p class="text-slate-400 text-sm mb-2">Invoice Number</p>
+<p id="invoiceNumber" class="font-bold text-lg">-</p>
+</div>
+</div>
+</div>
+
+<div class="p-8 md:p-10">
+<div class="grid md:grid-cols-2 gap-8 mb-10">
+<div>
+<p class="text-slate-400 uppercase tracking-[4px] text-xs mb-3">Bill To</p>
+<h3 id="clientName" class="text-3xl font-black tracking-tight">-</h3>
+</div>
+
+<div class="md:text-right">
+<p class="text-slate-400 uppercase tracking-[4px] text-xs mb-3">Total</p>
+<h3 id="finalTotal" class="text-4xl md:text-5xl font-black tracking-tight">Rp 0</h3>
+</div>
+</div>
+
+<div class="border border-slate-200 rounded-[28px] overflow-hidden mb-8">
+<div class="bg-slate-100 px-6 py-4 flex justify-between text-sm font-semibold text-slate-500 uppercase tracking-wide">
+<span>Description</span>
+<span>Amount</span>
+</div>
+
+<div class="p-6 md:p-8">
+<div class="flex justify-between items-start gap-6 mb-6">
+<div>
+<p id="packageName" class="text-2xl font-black tracking-tight">-</p>
+<p class="text-slate-400 mt-2 text-sm">Selected Package</p>
+</div>
+
+<div class="text-right">
+<p id="price" class="text-2xl font-black">Rp 0</p>
+</div>
+</div>
+
+<ul id="itemList" class="space-y-3 text-slate-600 text-sm leading-relaxed"></ul>
+</div>
+</div>
+
+<div class="grid lg:grid-cols-[1fr_320px] gap-8 items-start">
+<div>
+<div id="notesSection" class="hidden mb-8">
+<p class="font-black text-lg mb-3">Notes</p>
+<div class="bg-slate-100 rounded-[24px] p-5">
+<p id="notesText" class="text-slate-600 whitespace-pre-line leading-relaxed"></p>
+</div>
+</div>
+
+<div>
+<p class="font-black text-lg mb-3">Payment Information</p>
+<div class="bg-slate-100 rounded-[24px] p-5">
+<p id="paymentInfo" class="text-slate-600 whitespace-pre-line leading-relaxed"></p>
+</div>
+</div>
+</div>
+
+<div class="bg-slate-100 rounded-[28px] p-6 border border-slate-200 sticky top-6">
+<div class="flex justify-between items-center mb-4 text-sm">
+<span class="text-slate-500">Subtotal</span>
+<span id="subtotal" class="font-semibold">Rp 0</span>
+</div>
+
+<div class="flex justify-between items-center mb-6 text-sm">
+<span class="text-slate-500">Discount</span>
+<span id="discountDisplay" class="font-semibold">- Rp 0</span>
+</div>
+
+<div class="border-t border-slate-300 pt-5 flex justify-between items-end">
+<div>
+<p class="text-slate-400 text-sm mb-1">Grand Total</p>
+<p class="font-black text-3xl tracking-tight" id="finalTotalBottom">Rp 0</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="settingsSection" class="hidden space-y-6">
+<div class="glass rounded-full p-2 flex gap-2 w-fit overflow-x-auto">
+<button id="settingsBrandingTab" onclick="switchSettingsTab('branding')" class="menu-btn active">Branding</button>
+<button id="settingsPaymentTab" onclick="switchSettingsTab('payment')" class="menu-btn">Payment</button>
+<button id="settingsRatecardTab" onclick="switchSettingsTab('ratecard')" class="menu-btn">Ratecard</button>
+</div>
+<div id="settingsBrandingView" class="glass rounded-[28px] p-6">
+<h3 class="text-2xl font-black mb-6">Branding & Theme</h3>
+<div class="grid md:grid-cols-2 gap-4 mb-5">
+<input id="brandingNameInput" class="input-modern" placeholder="Brand Name" />
+<input id="brandingTaglineInput" class="input-modern" placeholder="Brand Tagline" />
+</div>
+<div class="grid md:grid-cols-2 gap-6 mb-6">
+<div><p class="text-sm text-slate-400 mb-3">Theme Preset</p><select id="themePreset" class="input-modern" onchange="applyTheme(this.value)"><option value="default">Default Dark</option><option value="purple">Cyber Purple</option><option value="ocean">Ocean Blue</option><option value="sunset">Sunset Red</option></select></div>
+<div><p class="text-sm text-slate-400 mb-3">Glass Blur</p><input type="range" min="0" max="40" value="18" id="blurRange" class="w-full" oninput="updateBlur(this.value)" /></div>
+</div>
+<button onclick="saveBranding()" class="primary-btn">Save Branding</button>
+</div>
+<div id="settingsPaymentView" class="hidden glass rounded-[28px] p-6">
+<h3 class="text-2xl font-black mb-6">Payment Information</h3>
+<textarea id="paymentInput" class="input-modern h-40 mb-4"></textarea>
+<button onclick="savePayment()" class="primary-btn">Save Payment</button>
+</div>
+<div id="settingsRatecardView" class="hidden glass rounded-[28px] p-6">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+<h3 class="text-2xl font-black">Ratecard Manager</h3>
+<div class="flex gap-3"><button onclick="addCategory()" class="dark-btn">+ Category</button><button onclick="addPackage()" class="primary-btn">+ Package</button></div>
+</div>
+<select id="settingsRatecardCategory" onchange="renderEditableRatecards()" class="input-modern max-w-xs mb-6"></select>
+<div id="editableRatecardList" class="grid md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+</div>
+</section>
 </div>
 
 <script>
-
-let mode = 'view';
-
-let ratecards = JSON.parse(localStorage.getItem('ratecards')) || {
-  photo:[{name:'Photo Basic',price:300000,items:['15 edited photos','All files']}],
-  video:[{name:'Video Basic',price:300000,items:['1 cinematic video','All clips']}],
-  combo:[{name:'Photo + Video',price:700000,items:['Photos','Video','All files']}]
+let pendingInvoice=null;
+let selectedInvoice=null;
+let invoices=JSON.parse(localStorage.getItem('savedInvoices'))||[];
+let branding=JSON.parse(localStorage.getItem('branding'))||{name:'TPROJEKTT',tagline:'Cinematic Cosplay Visual Service'};
+let payment=localStorage.getItem('payment')||'BCA: xxx';
+let ratecards=JSON.parse(localStorage.getItem('ratecards'))||{
+photo:[{name:'Photo Basic',price:300000,items:['15 edited photos','All files']}],
+video:[{name:'Video Basic',price:300000,items:['1 cinematic video','All clips']}],
+combo:[{name:'Photo + Video',price:700000,items:['Photos','Video','All files']}]
 };
 
-let payment = localStorage.getItem('payment') || 'BCA: xxx';
+function escapeHTML(str=''){return String(str).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function format(n){return 'Rp '+Number(n||0).toLocaleString('id-ID')}
 
-let invoices = JSON.parse(localStorage.getItem('savedInvoices')) || [];
-
-document.getElementById('paymentInput').value = payment;
-
-function escapeHTML(str=''){
-  return str.replace(/[&<>\"]/g,m=>({
-    '&':'&amp;',
-    '<':'&lt;',
-    '>':'&gt;',
-    '"':'&quot;'
-  }[m]));
-}
-
-function format(n){
-  return 'Rp '+Number(n).toLocaleString('id-ID');
-}
-
-function saveData(){
-  localStorage.setItem('ratecards',JSON.stringify(ratecards));
-  renderCategories();
-}
-
-function savePayment(){
-  payment=document.getElementById('paymentInput').value;
-  localStorage.setItem('payment',payment);
+function safeItems(items){
+return Array.isArray(items)?items:[];
 }
 
 function showSection(section){
-  ['dashboard','ratecard','invoice','settings'].forEach(name=>{
-    document.getElementById(name+'Section').classList.add('hidden');
-    document.getElementById('btn-'+name).classList.remove('active');
-  });
-
-  document.getElementById(section+'Section').classList.remove('hidden');
-  document.getElementById('btn-'+section).classList.add('active');
+['dashboard','ratecard','invoice','settings'].forEach(name=>{
+const sec=document.getElementById(name+'Section');
+const btn=document.getElementById('btn-'+name);
+if(sec) sec.classList.add('hidden');
+if(btn) btn.classList.remove('active');
+});
+document.getElementById(section+'Section').classList.remove('hidden');
+document.getElementById('btn-'+section).classList.add('active');
 }
 
-function toggleMode(newMode){
-  mode=newMode;
-
-  document.getElementById('viewBtn').classList.toggle('active',mode==='view');
-  document.getElementById('editBtn').classList.toggle('active',mode==='edit');
-
-  document.getElementById('editActions').classList.toggle('hidden',mode!=='edit');
-  document.getElementById('addCategoryBtn').classList.toggle('hidden',mode!=='edit');
-  document.getElementById('deleteCategoryBtn').classList.toggle('hidden',mode!=='edit');
-
-  renderRatecards();
+function syncBrandingUI(){
+document.getElementById('brandTitle').innerText=branding.name;
+document.getElementById('brandTagline').innerText=branding.tagline;
+document.getElementById('invoiceBrand').innerText=branding.name;
 }
 
 function renderCategories(){
-  const category=document.getElementById('category');
-  const invoiceCategory=document.getElementById('invoiceCategory');
+const invoiceCategory=document.getElementById('invoiceCategory');
+const publicCategory=document.getElementById('publicRatecardCategory');
 
-  const current=category.value||Object.keys(ratecards)[0];
-  const currentInvoice=invoiceCategory.value||Object.keys(ratecards)[0];
+invoiceCategory.innerHTML='';
+publicCategory.innerHTML='';
 
-  category.innerHTML='';
-  invoiceCategory.innerHTML='';
-
-  Object.keys(ratecards).forEach(cat=>{
-    const label=cat.replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
-
-    category.innerHTML+=`<option value="${cat}">${label}</option>`;
-    invoiceCategory.innerHTML+=`<option value="${cat}">${label}</option>`;
-  });
-
-  category.value=current;
-  invoiceCategory.value=currentInvoice;
-
-  category.onchange=renderRatecards;
+Object.keys(ratecards).forEach(cat=>{
+const label=cat.replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+invoiceCategory.innerHTML+=`<option value="${cat}">${label}</option>`;
+publicCategory.innerHTML+=`<option value="${cat}">${label}</option>`;
+});
 }
 
-function getCurrentCategory(){
-  return document.getElementById('category').value;
+function renderPublicRatecards(){
+const category=document.getElementById('publicRatecardCategory');
+const container=document.getElementById('publicRatecardContainer');
+const selected=category.value||Object.keys(ratecards)[0];
+const packages=Array.isArray(ratecards[selected])?ratecards[selected]:[];
+
+container.innerHTML='';
+
+if(!packages.length){
+container.innerHTML='<div class="card-modern text-slate-400">No packages found.</div>';
+return;
 }
 
-function addCategory(){
-  const name=prompt('Category name');
-  if(!name) return;
-
-  const key=name.toLowerCase().replace(/\s+/g,'_');
-
-  if(ratecards[key]){
-    alert('Category exists');
-    return;
-  }
-
-  ratecards[key]=[];
-
-  saveData();
-  renderRatecards();
-}
-
-function deleteCategory(){
-  const current=getCurrentCategory();
-
-  if(Object.keys(ratecards).length<=1){
-    alert('Need at least one category');
-    return;
-  }
-
-  if(!confirm('Delete category?')) return;
-
-  delete ratecards[current];
-
-  saveData();
-  renderRatecards();
-}
-
-function renderRatecards(){
-  const container=document.getElementById('ratecardContainer');
-  const packages=ratecards[getCurrentCategory()]||[];
-
-  container.innerHTML='';
-
-  packages.forEach((pkg,index)=>{
-
-    if(mode==='view'){
-
-      container.innerHTML+=`
-        <div class="card-modern">
-          <div class="flex justify-between items-start mb-5">
-            <div>
-              <p class="text-2xl font-bold">${escapeHTML(pkg.name)}</p>
-              <p class="text-slate-400 mt-1">${format(pkg.price)}</p>
-            </div>
-
-            <div class="w-3 h-3 rounded-full bg-white"></div>
-          </div>
-
-          <ul class="space-y-2 text-sm text-slate-300">
-            ${pkg.items.map(item=>`<li>• ${escapeHTML(item)}</li>`).join('')}
-          </ul>
-        </div>
-      `;
-
-    } else {
-
-      container.innerHTML+=`
-        <div class="card-modern">
-
-          <input value="${escapeHTML(pkg.name)}" onchange="updatePackage(${index},'name',this.value)" class="input-modern mb-3" />
-
-          <input value="${pkg.price}" onchange="updatePackage(${index},'price',this.value)" class="input-modern mb-3" />
-
-          <textarea onchange="updateItems(${index},this.value)" class="input-modern h-32 mb-3">${pkg.items.join('\n')}</textarea>
-
-          <button onclick="deletePackage(${index})" class="text-red-400 text-sm">
-            Delete Package
-          </button>
-
-        </div>
-      `;
-
-    }
-
-  });
-
-  updateInvoiceDropdown();
-}
-
-function addPackage(){
-  ratecards[getCurrentCategory()].push({
-    name:'New Package',
-    price:0,
-    items:[]
-  });
-
-  saveData();
-  renderRatecards();
-}
-
-function deletePackage(index){
-  if(!confirm('Delete package?')) return;
-
-  ratecards[getCurrentCategory()].splice(index,1);
-
-  saveData();
-  renderRatecards();
-}
-
-function updatePackage(index,field,value){
-  ratecards[getCurrentCategory()][index][field]=field==='price'?Number(value):value;
-
-  saveData();
-}
-
-function updateItems(index,value){
-  ratecards[getCurrentCategory()][index].items=value.split('\n').filter(Boolean);
-
-  saveData();
+packages.forEach(pkg=>{
+const items=safeItems(pkg.items);
+container.innerHTML+=`<div class="card-modern">
+<h3 class="text-2xl font-black mb-2">${escapeHTML(pkg.name||'Untitled')}</h3>
+<p class="text-slate-400 mb-4">${format(pkg.price)}</p>
+<ul class="space-y-2 text-sm text-slate-300">
+${items.map(i=>`<li>• ${escapeHTML(i)}</li>`).join('')}
+</ul>
+</div>`;
+});
 }
 
 function updateInvoiceDropdown(){
-  const selected=document.getElementById('invoiceCategory').value;
-  const select=document.getElementById('package');
-
-  select.innerHTML='';
-
-  (ratecards[selected]||[]).forEach((pkg,index)=>{
-    select.innerHTML+=`<option value="${index}">${escapeHTML(pkg.name)}</option>`;
-  });
-}
-
-function switchInvoiceTab(tab){
-
-  document.getElementById('invoiceGeneratorView').classList.toggle('hidden',tab!=='generator');
-  document.getElementById('invoiceListView').classList.toggle('hidden',tab!=='list');
-
-  document.getElementById('invoiceGeneratorTab').classList.toggle('active',tab==='generator');
-  document.getElementById('invoiceListTab').classList.toggle('active',tab==='list');
-
-  if(tab==='list') renderInvoiceHistory();
-}
-
-function saveInvoice(data){
-
-  invoices.unshift(data);
-
-  localStorage.setItem('savedInvoices',JSON.stringify(invoices));
-
-  renderInvoiceHistory();
-  renderDashboard();
-}
-
-function renderInvoiceHistory(){
-
-  const container=document.getElementById('invoiceHistoryContainer');
-
-  container.innerHTML='';
-
-  if(invoices.length===0){
-    container.innerHTML=`
-      <div class="text-slate-400 text-sm">
-        No invoices yet.
-      </div>
-    `;
-
-    return;
-  }
-
-  invoices.forEach(invoice=>{
-
-    container.innerHTML+=`
-      <div onclick="openInvoice('${invoice.invoiceNumber}')" class="card-modern cursor-pointer">
-
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-
-          <div>
-            <p class="text-lg font-bold text-white">
-              ${escapeHTML(invoice.client)}
-            </p>
-
-            <p class="text-slate-400 text-sm mt-1">
-              ${escapeHTML(invoice.package)}
-            </p>
-
-            <p class="text-slate-500 text-xs mt-2">
-              ${invoice.date}
-            </p>
-          </div>
-
-          <div class="md:text-right">
-            <p class="text-2xl font-black text-white">
-              ${format(invoice.total)}
-            </p>
-
-            <p class="text-slate-400 text-xs mt-1">
-              ${invoice.invoiceNumber}
-            </p>
-          </div>
-
-        </div>
-
-      </div>
-    `;
-
-  });
-}
-
-function renderDashboard(){
-
-  const totalRevenue=invoices.reduce((acc,inv)=>acc+Number(inv.total||0),0);
-
-  const currentMonth=new Date().getMonth();
-  const currentYear=new Date().getFullYear();
-
-  const monthRevenue=invoices
-    .filter(inv=>{
-      const d=new Date(inv.rawDate);
-      return d.getMonth()===currentMonth && d.getFullYear()===currentYear;
-    })
-    .reduce((acc,inv)=>acc+Number(inv.total||0),0);
-
-  document.getElementById('dashboardRevenue').innerText=format(totalRevenue);
-  document.getElementById('dashboardInvoices').innerText=invoices.length;
-  document.getElementById('dashboardMonth').innerText=format(monthRevenue);
-
-  const list=document.getElementById('dashboardInvoiceList');
-
-  list.innerHTML='';
-
-  invoices.slice(0,5).forEach(inv=>{
-
-    list.innerHTML+=`
-      <div onclick="openInvoice('${inv.invoiceNumber}')" class="card-modern cursor-pointer">
-
-        <div class="flex justify-between items-center gap-4">
-
-          <div>
-            <p class="font-bold text-lg text-white">
-              ${escapeHTML(inv.client)}
-            </p>
-
-            <p class="text-slate-400 text-sm mt-1">
-              ${escapeHTML(inv.package)}
-            </p>
-          </div>
-
-          <div class="text-right">
-            <p class="font-black text-xl text-white">
-              ${format(inv.total)}
-            </p>
-
-            <p class="text-slate-500 text-xs mt-1">
-              ${inv.invoiceNumber}
-            </p>
-          </div>
-
-        </div>
-
-      </div>
-    `;
-
-  });
-}
-
-let pendingInvoice = null;
-let selectedInvoice = null;
-
-function generateInvoice(){
-  const category=document.getElementById('invoiceCategory').value;
-  const index=document.getElementById('package').value;
-  const client=document.getElementById('client').value.trim();
-  const notes=document.getElementById('invoiceNotes').value.trim();
-  const discount=Number(document.getElementById('discount').value)||0;
-
-  const pkg=ratecards[category][index];
-
-  if(!client){
-    alert('Client name is required');
-    document.getElementById('client').focus();
-    return;
-  }
-
-  if(!pkg){
-    alert('Please select a package');
-    return;
-  }
-
-  if(discount < 0){
-    alert('Discount cannot be negative');
-    return;
-  }
-
-  if(discount > pkg.price){
-    alert('Discount exceeds package price');
-    return;
-  }
-
-  const total=pkg.price-discount;
-
-  document.getElementById('date').innerText=new Date().toLocaleDateString();
-  const invoiceId='INV-'+Math.floor(Math.random()*10000);
-
-  document.getElementById('invoiceNumber').innerText=invoiceId;
-
-  
-
-  pendingInvoice = {
-    client,
-    package:pkg.name,
-    total,
-    subtotal:pkg.price,
-    discount,
-    notes,
-    items:pkg.items,
-    payment,
-    category,
-    date:new Date().toLocaleDateString(),
-    rawDate:new Date().toISOString(),
-    invoiceNumber:invoiceId
-  };
-
-  document.getElementById('saveInvoiceBtn').classList.remove('hidden');
-  document.getElementById('resetInvoiceBtn').classList.remove('hidden');
-
-  renderInvoicePreview(pendingInvoice);
-}
-
-function saveCurrentInvoice(){
-
-  if(!pendingInvoice){
-    alert('Generate invoice first');
-    return;
-  }
-
-  saveInvoice(pendingInvoice);
-
-  pendingInvoice = null;
-
-  document.getElementById('saveInvoiceBtn').classList.add('hidden');
-  document.getElementById('resetInvoiceBtn').classList.add('hidden');
-
-  alert('Invoice saved');
-}
-
-function resetInvoiceGenerator(){
-
-  pendingInvoice = null;
-
-  document.getElementById('client').value='';
-  document.getElementById('discount').value='0';
-  document.getElementById('invoiceNotes').value='';
-
-  document.getElementById('clientName').innerText='';
-  document.getElementById('packageName').innerText='';
-  document.getElementById('price').innerText='';
-  document.getElementById('subtotal').innerText='';
-  document.getElementById('discountDisplay').innerText='';
-  document.getElementById('total').innerText='';
-  document.getElementById('finalTotal').innerText='';
-  document.getElementById('invoiceNumber').innerText='';
-  document.getElementById('date').innerText='';
-  document.getElementById('itemList').innerHTML='';
-
-  document.getElementById('notesSection').classList.add('hidden');
-
-  document.getElementById('saveInvoiceBtn').classList.add('hidden');
-  document.getElementById('resetInvoiceBtn').classList.add('hidden');
+const selected=document.getElementById('invoiceCategory').value;
+const select=document.getElementById('package');
+const packages=Array.isArray(ratecards[selected])?ratecards[selected]:[];
+
+select.innerHTML='';
+
+packages.forEach((pkg,index)=>{
+select.innerHTML+=`<option value="${index}">${escapeHTML(pkg.name||'Untitled')}</option>`;
+});
 }
 
 function renderInvoicePreview(data){
+const items=safeItems(data.items);
 
-  document.getElementById('clientName').innerText=data.client || '';
-  document.getElementById('packageName').innerText=data.package || '';
-  document.getElementById('price').innerText=format(data.subtotal || 0);
-  document.getElementById('subtotal').innerText=format(data.subtotal || 0);
-  document.getElementById('discountDisplay').innerText='- '+format(data.discount || 0);
-  document.getElementById('total').innerText=format(data.total || 0);
-  document.getElementById('finalTotal').innerText=format(data.total || 0);
-  document.getElementById('paymentInfo').innerText=data.payment || payment;
-  document.getElementById('date').innerText=data.date || '';
-  document.getElementById('invoiceNumber').innerText=data.invoiceNumber || '';
+const invoiceBrand=document.getElementById('invoiceBrand');
+const invoiceNumber=document.getElementById('invoiceNumber');
+const clientName=document.getElementById('clientName');
+const packageName=document.getElementById('packageName');
+const price=document.getElementById('price');
+const itemList=document.getElementById('itemList');
+const subtotal=document.getElementById('subtotal');
+const discountDisplay=document.getElementById('discountDisplay');
+const finalTotal=document.getElementById('finalTotal');
+const finalTotalBottom=document.getElementById('finalTotalBottom');
+const notesSection=document.getElementById('notesSection');
+const notesText=document.getElementById('notesText');
+const paymentInfo=document.getElementById('paymentInfo');
 
-  const itemList=document.getElementById('itemList');
-  itemList.innerHTML='';
+invoiceBrand.innerText=branding.name;
+invoiceNumber.innerText=data.invoiceNumber || '-';
+clientName.innerText=data.client || '-';
+packageName.innerText=data.package || 'Untitled Package';
+price.innerText=format(data.subtotal || 0);
+subtotal.innerText=format(data.subtotal || 0);
+discountDisplay.innerText='- '+format(data.discount || 0);
+finalTotal.innerText=format(data.total || 0);
+finalTotalBottom.innerText=format(data.total || 0);
+paymentInfo.innerText=data.payment || '-';
 
-  (data.items || []).forEach(item=>{
-    itemList.innerHTML += `<li>• ${escapeHTML(item)}</li>`;
-  });
+itemList.innerHTML='';
 
-  if(data.notes){
-    document.getElementById('notesSection').classList.remove('hidden');
-    document.getElementById('notesText').innerText=data.notes;
-  } else {
-    document.getElementById('notesSection').classList.add('hidden');
-  }
+if(items.length){
+items.forEach(item=>{
+itemList.innerHTML += `<li>• ${escapeHTML(item)}</li>`;
+});
+}else{
+itemList.innerHTML='<li class="text-slate-400">No package items.</li>';
+}
+
+if(data.notes && data.notes.trim()){
+notesSection.classList.remove('hidden');
+notesText.innerText=data.notes;
+}else{
+notesSection.classList.add('hidden');
+notesText.innerText='';
+}
+}
+
+function generateInvoice(){
+selectedInvoice=null;
+
+const category=document.getElementById('invoiceCategory').value;
+const index=document.getElementById('package').value;
+const client=document.getElementById('client').value.trim();
+const notes=document.getElementById('invoiceNotes').value.trim();
+const discount=Number(document.getElementById('discount').value)||0;
+
+const packages=Array.isArray(ratecards[category])?ratecards[category]:[];
+const pkg=packages[index];
+
+if(!client) return alert('Client name required');
+if(!pkg) return alert('Select package');
+
+const subtotal=Number(pkg.price)||0;
+const total=subtotal-discount;
+
+pendingInvoice={
+client,
+package:pkg.name||'Untitled',
+subtotal,
+discount,
+notes,
+items:safeItems(pkg.items),
+payment,
+total,
+invoiceNumber:'INV-'+Date.now()
+};
+
+renderInvoicePreview(pendingInvoice);
+document.getElementById('invoiceActionRow').classList.remove('hidden');
+}
+
+function saveCurrentInvoice(){
+if(!pendingInvoice) return;
+
+const exists=invoices.find(inv=>inv.invoiceNumber===pendingInvoice.invoiceNumber);
+if(exists){
+alert('Invoice already saved');
+return;
+}
+
+invoices.unshift({...pendingInvoice,createdAt:new Date().toISOString()});
+localStorage.setItem('savedInvoices',JSON.stringify(invoices));
+renderDashboard();
+selectedInvoice=pendingInvoice;
+
+document.getElementById('invoiceActionRow').classList.add('hidden');
+
+alert('Invoice saved');
+}
+
+function resetInvoiceGenerator(){
+pendingInvoice=null;
+document.getElementById('invoiceActionRow').classList.add('hidden');
+document.getElementById('client').value='';
+document.getElementById('discount').value='0';
+document.getElementById('invoiceNotes').value='';
+document.getElementById('clientName').innerText='';
+document.getElementById('packageName').innerText='';
+document.getElementById('price').innerText='';
+document.getElementById('subtotal').innerText='';
+document.getElementById('discountDisplay').innerText='';
+document.getElementById('finalTotal').innerText='';
+document.getElementById('invoiceNumber').innerText='';
+document.getElementById('paymentInfo').innerText='';
+document.getElementById('itemList').innerHTML='';
+}
+
+function renderDashboard(){
+const list=document.getElementById('dashboardInvoiceList');
+list.innerHTML='';
+
+const revenue=invoices.reduce((acc,inv)=>acc+Number(inv.total||0),0);
+document.getElementById('dashboardRevenue').innerText=format(revenue);
+document.getElementById('dashboardCount').innerText=invoices.length;
+document.getElementById('dashboardLatest').innerText=invoices[0]?.client || '-';
+
+if(!invoices.length){
+list.innerHTML='<div class="card-modern text-slate-400">No invoices yet.</div>';
+return;
+}
+
+invoices.forEach(inv=>{
+list.innerHTML+=`
+<div onclick="openInvoice('${inv.invoiceNumber}')" class="card-modern cursor-pointer hover:bg-white/10 transition-all duration-300">
+<div class="flex justify-between items-center gap-4">
+<div>
+<p class="font-bold text-lg">${escapeHTML(inv.client||'-')}</p>
+<p class="text-slate-400 text-sm">${escapeHTML(inv.package||'-')}</p>
+<p class="text-slate-500 text-xs mt-1">${inv.invoiceNumber}</p>
+</div>
+<div class="text-right">
+<p class="font-black text-xl">${format(inv.total)}</p>
+<p class="text-slate-500 text-xs">Click to Preview</p>
+</div>
+</div>
+</div>`;
+});
 }
 
 function openInvoice(invoiceNumber){
+const invoice=invoices.find(inv=>inv.invoiceNumber===invoiceNumber);
+if(!invoice)return;
 
-  const invoice=invoices.find(inv=>inv.invoiceNumber===invoiceNumber);
+selectedInvoice=invoice;
 
-  if(!invoice) return;
+const items=safeItems(invoice.items);
 
-  selectedInvoice = invoice;
+const html=`
+<div class="bg-white rounded-[32px] text-black p-8 shadow-2xl">
+<div class="flex justify-between items-start mb-8">
+<div>
+<p class="uppercase tracking-[4px] text-xs text-slate-400 mb-2">Invoice</p>
+<h2 class="text-4xl font-black">${escapeHTML(branding.name)}</h2>
+</div>
+<div class="text-right">
+<p class="text-sm text-slate-500">${invoice.invoiceNumber}</p>
+</div>
+</div>
 
-  showSection('invoice');
-  switchInvoiceTab('generator');
+<div class="mb-8">
+<p class="text-slate-400 text-sm mb-2">Bill To</p>
+<h3 class="text-2xl font-black">${escapeHTML(invoice.client)}</h3>
+</div>
 
-  renderInvoicePreview(invoice);
+<div class="border rounded-[24px] p-6 mb-6">
+<div class="flex justify-between mb-4">
+<div>
+<p class="font-bold text-lg">${escapeHTML(invoice.package)}</p>
+</div>
+<div class="font-black">${format(invoice.subtotal)}</div>
+</div>
+<ul class="space-y-2 text-sm text-slate-600">
+${items.map(item=>`<li>• ${escapeHTML(item)}</li>`).join('')}
+</ul>
+</div>
 
-  document.getElementById('saveInvoiceBtn').classList.add('hidden');
-  document.getElementById('resetInvoiceBtn').classList.remove('hidden');
+${invoice.notes ? `<div class="mb-6"><p class="font-bold mb-2">Notes</p><p class="text-slate-600 whitespace-pre-line">${escapeHTML(invoice.notes)}</p></div>`:''}
+
+<div class="grid md:grid-cols-2 gap-6">
+<div>
+<p class="font-bold mb-2">Payment</p>
+<p class="text-slate-600 whitespace-pre-line">${escapeHTML(invoice.payment)}</p>
+</div>
+
+<div class="bg-slate-100 rounded-[24px] p-6">
+<div class="flex justify-between mb-2"><span>Subtotal</span><span>${format(invoice.subtotal)}</span></div>
+<div class="flex justify-between mb-4"><span>Discount</span><span>- ${format(invoice.discount)}</span></div>
+<div class="flex justify-between text-2xl font-black border-t pt-4"><span>Total</span><span>${format(invoice.total)}</span></div>
+</div>
+</div>
+</div>`;
+
+document.getElementById('dashboardPreviewContent').innerHTML=html;
+document.getElementById('dashboardPreviewWrap').classList.remove('hidden');
+document.getElementById('dashboardPreviewWrap').scrollIntoView({behavior:'smooth'});
 }
 
-function validateGeneratedInvoice(){
-  const clientName=document.getElementById('clientName').innerText;
-
-  if(!clientName){
-    alert('Generate invoice first');
-    return false;
-  }
-
-  return true;
+function closeDashboardPreview(){
+document.getElementById('dashboardPreviewWrap').classList.add('hidden');
 }
 
-function getInvoiceTarget(){
-  return document.getElementById('invoice');
+function switchSettingsTab(tab){const tabs=['branding','payment','ratecard'];tabs.forEach(name=>{const view=document.getElementById('settings'+name.charAt(0).toUpperCase()+name.slice(1)+'View');const btn=document.getElementById('settings'+name.charAt(0).toUpperCase()+name.slice(1)+'Tab');if(view)view.classList.add('hidden');if(btn)btn.classList.remove('active');});document.getElementById('settings'+tab.charAt(0).toUpperCase()+tab.slice(1)+'View').classList.remove('hidden');document.getElementById('settings'+tab.charAt(0).toUpperCase()+tab.slice(1)+'Tab').classList.add('active');}
+function saveBranding(){branding.name=document.getElementById('brandingNameInput').value||'TPROJEKTT';branding.tagline=document.getElementById('brandingTaglineInput').value||'';localStorage.setItem('branding',JSON.stringify(branding));syncBrandingUI();alert('Branding saved');}
+function applyTheme(theme){const themes={default:['#1e293b','#020617'],purple:['#581c87','#0f172a'],ocean:['#0f766e','#082f49'],sunset:['#7f1d1d','#1e293b']};const selected=themes[theme]||themes.default;document.documentElement.style.setProperty('--theme-start',selected[0]);document.documentElement.style.setProperty('--theme-end',selected[1]);localStorage.setItem('themePreset',theme);}
+function updateBlur(value){document.documentElement.style.setProperty('--glass-blur',value+'px');localStorage.setItem('glassBlur',value);}
+function addCategory(){const name=prompt('Category name');if(!name)return;const key=name.toLowerCase().replace(/\s+/g,'_');if(ratecards[key])return alert('Category already exists');ratecards[key]=[];saveRatecards();}
+function addPackage(){const category=document.getElementById('settingsRatecardCategory').value;if(!ratecards[category])ratecards[category]=[];ratecards[category].push({name:'New Package',price:0,items:['Package item']});saveRatecards();}
+function updatePackage(index,field,value){const category=document.getElementById('settingsRatecardCategory').value;if(!ratecards[category]||!ratecards[category][index])return;ratecards[category][index][field]=field==='price'?Number(value):value;saveRatecards(false);}
+function updatePackageItems(index,value){const category=document.getElementById('settingsRatecardCategory').value;if(!ratecards[category]||!ratecards[category][index])return;ratecards[category][index].items=value.split('\n').filter(Boolean);saveRatecards(false);}
+function deletePackage(index){const category=document.getElementById('settingsRatecardCategory').value;ratecards[category].splice(index,1);saveRatecards();}
+function renderEditableRatecards(){const category=document.getElementById('settingsRatecardCategory').value;const container=document.getElementById('editableRatecardList');const packages=Array.isArray(ratecards[category])?ratecards[category]:[];container.innerHTML='';if(!packages.length){container.innerHTML='<div class="card-modern text-slate-400">No package found.</div>';return;}packages.forEach((pkg,index)=>{container.innerHTML+='<div class="card-modern space-y-4"><input value="'+escapeHTML(pkg.name||'')+'" onchange="updatePackage('+index+',\'name\',this.value)" class="input-modern" /><input type="number" value="'+(pkg.price||0)+'" onchange="updatePackage('+index+',\'price\',this.value)" class="input-modern" /><textarea onchange="updatePackageItems('+index+',this.value)" class="input-modern h-32">'+safeItems(pkg.items).join('\n')+'</textarea><button onclick="deletePackage('+index+')" class="dark-btn w-full">Delete Package</button></div>';});}
+function saveRatecards(rerender=true){localStorage.setItem('ratecards',JSON.stringify(ratecards));renderCategories();renderPublicRatecards();updateInvoiceDropdown();const categorySelect=document.getElementById('settingsRatecardCategory');const current=categorySelect.value||Object.keys(ratecards)[0];categorySelect.innerHTML='';Object.keys(ratecards).forEach(cat=>{categorySelect.innerHTML+='<option value="'+cat+'">'+cat.replace(/_/g,' ')+'</option>';});categorySelect.value=current;if(rerender)renderEditableRatecards();}
+function savePayment(){
+payment=document.getElementById('paymentInput').value;
+localStorage.setItem('payment',payment);
+alert('Payment saved');
+}
+
+function getCurrentInvoice(){
+return selectedInvoice||pendingInvoice;
 }
 
 function downloadPDF(){
-  if(!validateGeneratedInvoice()) return;
-
-  html2pdf().set({
-    filename:'Invoice.pdf'
-  }).from(getInvoiceTarget()).save();
+if(!getCurrentInvoice()) return alert('Generate invoice first');
+html2pdf().from(document.getElementById('invoice')).save();
 }
 
 function sendWA(){
-
-  if(!validateGeneratedInvoice()) return;
-  const client=document.getElementById('clientName').innerText||'Client';
-
-  html2canvas(getInvoiceTarget()).then(canvas=>{
-
-    const link=document.createElement('a');
-    link.download=`Invoice_${client}.png`;
-    link.href=canvas.toDataURL();
-    link.click();
-
-    window.open(
-      'https://wa.me/?text='+encodeURIComponent(
-        'Halo '+client+', berikut invoice dari Tprojektt.\n\nTotal: '+document.getElementById('finalTotal').innerText
-      )
-    );
-  });
+const current=getCurrentInvoice();
+if(!current) return alert('Generate invoice first');
+window.open('https://wa.me/?text='+encodeURIComponent(`Halo ${current.client}, berikut invoice ${current.invoiceNumber} dari ${branding.name}`));
 }
 
+syncBrandingUI();
 renderCategories();
-renderRatecards();
+renderPublicRatecards();
 updateInvoiceDropdown();
-renderInvoiceHistory();
 renderDashboard();
-
+document.getElementById('paymentInput').value=payment;document.getElementById('brandingNameInput').value=branding.name;document.getElementById('brandingTaglineInput').value=branding.tagline;const settingsCategory=document.getElementById('settingsRatecardCategory');Object.keys(ratecards).forEach(cat=>{settingsCategory.innerHTML+='<option value="'+cat+'">'+cat.replace(/_/g,' ')+'</option>';});renderEditableRatecards();const savedTheme=localStorage.getItem('themePreset')||'default';applyTheme(savedTheme);document.getElementById('themePreset').value=savedTheme;const savedBlur=localStorage.getItem('glassBlur')||18;document.getElementById('blurRange').value=savedBlur;updateBlur(savedBlur);
 </script>
-
 </body>
 </html>
